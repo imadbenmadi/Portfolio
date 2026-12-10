@@ -12,6 +12,7 @@ import { IoLogoGithub } from 'react-icons/io5'
 import { Title, WorkImage, Meta } from '../../components/project'
 import RichTextDisplay from '../../components/editor/RichTextDisplay'
 import Layout from '../../components/layouts/article'
+import ProjectVideo from '../../components/ProjectVideo'
 
 export default function DynamicProject({ project }) {
   if (!project) {
@@ -31,6 +32,12 @@ export default function DynamicProject({ project }) {
           {project.title}
           {project.year && <Badge ml={2}>{project.year}</Badge>}
         </Title>
+
+        <ProjectVideo
+          url={project.video_url}
+          poster={project.thumbnail_url}
+          title={project.title}
+        />
 
         {project.description && (
           <RichTextDisplay content={project.description} />

@@ -38,6 +38,7 @@ async function handler(req, res) {
       live_url,
       github_url,
       thumbnail_url,
+      video_url,
       images,
       category
     } = req.body
@@ -60,6 +61,7 @@ async function handler(req, res) {
         live_url,
         github_url,
         thumbnail_url,
+        video_url,
         images: Array.isArray(images) ? images : [],
         category: category || 'main'
       })
