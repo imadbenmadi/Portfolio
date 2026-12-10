@@ -1,5 +1,4 @@
 import {
-  Container,
   Heading,
   Box,
   Text,
@@ -72,7 +71,7 @@ export default function Skills({ skills }) {
 
   return (
     <Layout title="Skills">
-      <Container>
+      <Box>
         <Heading as="h3" fontSize={20} my={4}>
           Skills
         </Heading>
@@ -82,7 +81,7 @@ export default function Skills({ skills }) {
             No skills added yet.
           </Text>
         ) : (
-          <Box>
+          <SimpleGrid columns={{ base: 1, lg: 2 }} spacingX={6}>
             {groups.map((cat, i) => {
               const catSkills = skills.filter(s => s.category === cat.value)
               const meta = CATEGORY_BY_VALUE[cat.value] || cat
@@ -112,23 +111,15 @@ export default function Skills({ skills }) {
                 </Section>
               )
             })}
-          </Box>
+          </SimpleGrid>
         )}
-      </Container>
+      </Box>
     </Layout>
   )
 }
 
-export async function getServerSideProps() {
-  try {
-    const { getAllSkills } = await import('../lib/db')
-    const skills = await getAllSkills()
-    const serialize = s => ({
-      ...s,
-      created_at: s.created_at?.toISOString?.() || null
-    })
-    return { props: { skills: skills.map(serialize) } }
-  } catch {
-    return { props: { skills: [] } }
-  }
+export async function getStaticProps() {
+  const { loadContent, staticProps } = await import('../lib/content')
+  const { skills } = await loadContent()
+  return staticProps({ skills })
 }

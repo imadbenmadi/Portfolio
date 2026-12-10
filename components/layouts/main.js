@@ -9,9 +9,9 @@ const Main = ({ children, router }) => {
     <Box as="main" pb={8}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Benmadi imed eddine Portfolio" />
-        <meta name="author" content="Benmadi imed eddine" />
-        <link rel="apple-touch-icon" href="code.png" />
+        <meta name="description" content="Imed Benmadi: application developer working on backend systems and data engineering. Experience, projects and CV." />
+        <meta name="author" content="Imed Benmadi" />
+        <link rel="apple-touch-icon" href="/code.png" />
         <link
           rel="icon"
           type="image/png"
@@ -19,15 +19,15 @@ const Main = ({ children, router }) => {
           href="/code.png"
         ></link>
         <link rel="shortcut icon" href="/code.png" type="image/x-icon" />
-        <meta property="og:site_name" content="Benmadi imad" />
-        <meta name="og:title" content="Benmadi imad" />
+        <meta property="og:site_name" content="Imed Benmadi" />
+        <meta property="og:title" content="Imed Benmadi" />
         <meta property="og:type" content="website" />
-        <title>Home - Benmadi imad</title>
+        <title>Imed Benmadi</title>
       </Head>
 
       <Navbar path={router.asPath} />
 
-      <Container maxW="container.md" pt={14}>
+      <Container maxW={{ base: 'container.md', lg: 'container.lg', xl: 'container.xl' }} pt={14}>
         {children}
         <Footer />
         <Analytics />

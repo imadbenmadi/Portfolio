@@ -6,7 +6,7 @@
  *   node --env-file=.env.local scripts/seed-skills.mjs
  */
 
-import { createClient } from '@vercel/postgres'
+import { Pool } from '@neondatabase/serverless'
 import { readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
@@ -23,8 +23,8 @@ async function main() {
     process.exit(1)
   }
 
-  const client = createClient()
-  await client.connect()
+  // Pool (WebSocket) rather than the HTTP driver: the seed file holds several statements.
+  const client = new Pool({ connectionString: process.env.POSTGRES_URL })
 
   try {
     const result = await client.query(sql)

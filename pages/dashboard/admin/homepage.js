@@ -197,7 +197,7 @@ export default function AdminHomepage({ initialData }) {
               <HStack>
                 <Input
                   {...f('cv_url')}
-                  placeholder="/CV.pdf or https://..."
+                  placeholder="https://github.com/imadbenmadi/CV/releases/latest/download/Imed_Benmadi_CV.pdf"
                   flex={1}
                 />
                 <input

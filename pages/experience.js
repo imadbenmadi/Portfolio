@@ -1,5 +1,4 @@
 import {
-  Container,
   Heading,
   Box,
   Text,
@@ -107,7 +106,7 @@ function TimelineItem({ item, isLast }) {
 export default function Experience({ experiences, education }) {
   return (
     <Layout title="Experience">
-      <Container maxW="container.md">
+      <Box maxW="4xl" mx="auto">
         <Heading as="h3" fontSize={20} my={4}>
           Experience
         </Heading>
@@ -153,29 +152,13 @@ export default function Experience({ experiences, education }) {
             </Box>
           </Section>
         )}
-      </Container>
+      </Box>
     </Layout>
   )
 }
 
-export async function getServerSideProps() {
-  try {
-    const { getAllExperiences, getAllEducation } = await import('../lib/db')
-    const serialize = row => ({
-      ...row,
-      created_at: row.created_at?.toISOString?.() || null
-    })
-    const [experiences, education] = await Promise.all([
-      getAllExperiences(),
-      getAllEducation()
-    ])
-    return {
-      props: {
-        experiences: experiences.map(serialize),
-        education: education.map(serialize)
-      }
-    }
-  } catch {
-    return { props: { experiences: [], education: [] } }
-  }
+export async function getStaticProps() {
+  const { loadContent, staticProps } = await import('../lib/content')
+  const { experiences, education } = await loadContent()
+  return staticProps({ experiences, education })
 }

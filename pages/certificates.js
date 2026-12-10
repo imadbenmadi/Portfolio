@@ -1,6 +1,5 @@
 import NextLink from 'next/link'
 import {
-  Container,
   Heading,
   Box,
   Text,
@@ -11,7 +10,8 @@ import {
   Image,
   Link,
   Center,
-  Button
+  Button,
+  SimpleGrid
 } from '@chakra-ui/react'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
@@ -30,7 +30,7 @@ export default function CertificatesPage({ certificates }) {
 
   return (
     <Layout title="Certificates">
-      <Container maxW="container.md">
+      <Box>
         <Heading as="h3" fontSize={20} my={4}>
           Certificates
         </Heading>
@@ -51,7 +51,7 @@ export default function CertificatesPage({ certificates }) {
               </VStack>
             </Center>
           ) : (
-            <VStack spacing={4} align="stretch">
+            <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={4}>
               {certificates.map(item => {
                 const pdf = isPdf(item.file_type || item.file_url)
                 return (
@@ -124,25 +124,16 @@ export default function CertificatesPage({ certificates }) {
                   </Box>
                 )
               })}
-            </VStack>
+            </SimpleGrid>
           )}
         </Section>
-      </Container>
+      </Box>
     </Layout>
   )
 }
 
-export async function getServerSideProps() {
-  try {
-    const { getAllCertificates } = await import('../lib/db')
-    const items = await getAllCertificates()
-    const serialize = row => ({
-      ...row,
-      created_at: row.created_at?.toISOString?.() || null,
-      updated_at: row.updated_at?.toISOString?.() || null
-    })
-    return { props: { certificates: (items || []).map(serialize) } }
-  } catch {
-    return { props: { certificates: [] } }
-  }
+export async function getStaticProps() {
+  const { loadContent, staticProps } = await import('../lib/content')
+  const { certificates } = await loadContent()
+  return staticProps({ certificates })
 }
