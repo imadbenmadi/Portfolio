@@ -98,6 +98,7 @@ const emptyForm = {
   live_url: '',
   github_url: '',
   thumbnail_url: '',
+  video_url: '',
   images: [],
   category: 'main'
 }
@@ -158,6 +159,7 @@ export default function AdminProjects({ initialProjects }) {
       live_url: project.live_url || '',
       github_url: project.github_url || '',
       thumbnail_url: project.thumbnail_url || '',
+      video_url: project.video_url || '',
       images: Array.isArray(project.images) ? project.images : [],
       category: project.category || 'main'
     })
@@ -667,6 +669,21 @@ export default function AdminProjects({ initialProjects }) {
                     borderRadius="md"
                   />
                 )}
+              </FormControl>
+
+              <FormControl>
+                <FormLabel>Video</FormLabel>
+                <Input
+                  value={form.video_url}
+                  onChange={e =>
+                    setForm(f => ({ ...f, video_url: e.target.value }))
+                  }
+                  placeholder="YouTube / Vimeo link, or an .mp4 URL"
+                />
+                <Text fontSize="xs" color="gray.500" mt={1}>
+                  Shown at the top of the project page. For long videos a
+                  YouTube link (public or unlisted) streams best.
+                </Text>
               </FormControl>
             </VStack>
           </ModalBody>
