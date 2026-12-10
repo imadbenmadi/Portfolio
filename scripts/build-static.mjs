@@ -25,6 +25,15 @@ try {
     renameSync(path, target)
     parked.push([path, target])
   }
+  // Refresh the CV copy from the CV repo (best effort: keep the old one offline).
+  try {
+    execSync(
+      'curl -fsSL -o public/CV.pdf https://github.com/imadbenmadi/CV/releases/latest/download/Imed_Benmadi_CV.pdf',
+      { stdio: 'inherit' }
+    )
+  } catch {
+    console.warn('Could not refresh public/CV.pdf, using the committed copy')
+  }
   execSync('npx next build', {
     stdio: 'inherit',
     env: { ...process.env, STATIC_EXPORT: 'true' }

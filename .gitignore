@@ -6,3 +6,4 @@ out
 .env*.local
 .env
 .static-build-parked
+*.local.txt
