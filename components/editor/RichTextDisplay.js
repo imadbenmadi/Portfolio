@@ -43,10 +43,12 @@ const RichTextDisplay = ({
         iframe: ['src', 'frameborder', 'allowfullscreen'],
         '*': ['class', 'style']
       },
+      // Text pasted into the editor often carries inline colors (e.g. black
+      // from Word/LinkedIn) that are unreadable in dark mode. Drop them so
+      // text always follows the site theme.
       allowedStyles: {
         '*': {
-          color: [/.*/],
-          'background-color': [/.*/]
+          'text-align': [/^(left|right|center|justify)$/]
         }
       }
     })
