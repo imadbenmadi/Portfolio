@@ -60,7 +60,7 @@ const Navbar = props => {
       <Container
         display="flex"
         p={2}
-        maxW="container.md"
+        maxW={{ base: 'container.md', lg: 'container.lg', xl: 'container.xl' }}
         flexWrap="wrap"
         textAlign="center"
         justifyContent="space-between"

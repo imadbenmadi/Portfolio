@@ -1,5 +1,5 @@
 import {
-  Container,
+  Box,
   Badge,
   Link,
   List,
@@ -17,16 +17,16 @@ export default function DynamicProject({ project }) {
   if (!project) {
     return (
       <Layout title="Not Found">
-        <Container my={6}>
+        <Box maxW="4xl" mx="auto" my={6}>
           <Text>Project not found.</Text>
-        </Container>
+        </Box>
       </Layout>
     )
   }
 
   return (
     <Layout title={project.title}>
-      <Container my={6}>
+      <Box maxW="4xl" mx="auto" my={6}>
         <Title>
           {project.title}
           {project.year && <Badge ml={2}>{project.year}</Badge>}
@@ -73,27 +73,25 @@ export default function DynamicProject({ project }) {
               alt={`${project.title} screenshot ${i + 1}`}
             />
           ))}
-      </Container>
+      </Box>
     </Layout>
   )
 }
 
-export async function getServerSideProps({ params }) {
-  const { slug } = params
-  try {
-    const { getProjectBySlug } = await import('../../lib/db')
-    const project = await getProjectBySlug(slug)
-    if (!project) return { notFound: true }
-    return {
-      props: {
-        project: {
-          ...project,
-          created_at: project.created_at?.toISOString?.() || null,
-          updated_at: project.updated_at?.toISOString?.() || null
-        }
-      }
-    }
-  } catch {
-    return { notFound: true }
+export async function getStaticPaths() {
+  const { loadContent, IS_STATIC_EXPORT } = await import('../../lib/content')
+  const { projects } = await loadContent()
+  return {
+    paths: projects.map(p => ({ params: { slug: p.slug } })),
+    // On Vercel, projects added later in the dashboard render on first visit.
+    fallback: IS_STATIC_EXPORT ? false : 'blocking'
   }
+}
+
+export async function getStaticProps({ params }) {
+  const { loadContent, staticProps } = await import('../../lib/content')
+  const { projects } = await loadContent()
+  const project = projects.find(p => p.slug === params.slug)
+  if (!project) return { notFound: true, revalidate: 60 }
+  return staticProps({ project })
 }

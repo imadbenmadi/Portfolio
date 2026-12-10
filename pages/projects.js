@@ -1,6 +1,5 @@
 import NextLink from 'next/link'
 import {
-  Container,
   Heading,
   SimpleGrid,
   Divider,
@@ -21,7 +20,7 @@ const Projects = ({ mainProjects, oldProjects }) => {
 
   return (
     <Layout title="Portfolio">
-      <Container>
+      <Box>
         <Heading as="h3" fontSize={20} my={4}>
           Projects
         </Heading>
@@ -31,13 +30,13 @@ const Projects = ({ mainProjects, oldProjects }) => {
             <Text color="gray.500">No projects yet.</Text>
           </Center>
         ) : (
-          <SimpleGrid columns={[1, 1, 1]} gap={16}>
+          <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap={{ base: 10, md: 8 }}>
             {mainProjects.map((project, i) => (
               <Section key={project.id} delay={0.1 + i * 0.05}>
                 <WorkGridItem
                   id={project.slug}
                   title={project.title}
-                  thumbnail={project.thumbnail_url || '/images/placeholder.png'}
+                  thumbnail={project.thumbnail_url}
                 >
                   {/* {project.description} */}
                 </WorkGridItem>
@@ -54,15 +53,13 @@ const Projects = ({ mainProjects, oldProjects }) => {
                 Old Projects
               </Heading>
             </Section>
-            <SimpleGrid columns={[1, 1, 2]} gap={6}>
+            <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap={6}>
               {oldProjects.map((project, i) => (
                 <Section key={project.id} delay={0.1 + i * 0.05}>
                   <WorkGridItem
                     id={project.slug}
                     title={project.title}
-                    thumbnail={
-                      project.thumbnail_url || '/images/placeholder.png'
-                    }
+                    thumbnail={project.thumbnail_url}
                   >
                     {project.description}
                   </WorkGridItem>
@@ -84,31 +81,18 @@ const Projects = ({ mainProjects, oldProjects }) => {
             View All on GitHub
           </Button>
         </Box>
-      </Container>
+      </Box>
     </Layout>
   )
 }
 
 export default Projects
 
-export async function getServerSideProps() {
-  try {
-    const { getAllProjects } = await import('../lib/db')
-    const all = await getAllProjects()
-
-    const serialize = p => ({
-      ...p,
-      created_at: p.created_at?.toISOString?.() || null,
-      updated_at: p.updated_at?.toISOString?.() || null
-    })
-
-    return {
-      props: {
-        mainProjects: all.filter(p => p.category === 'main').map(serialize),
-        oldProjects: all.filter(p => p.category === 'old').map(serialize)
-      }
-    }
-  } catch {
-    return { props: { mainProjects: [], oldProjects: [] } }
-  }
+export async function getStaticProps() {
+  const { loadContent, staticProps } = await import('../lib/content')
+  const { projects } = await loadContent()
+  return staticProps({
+    mainProjects: projects.filter(p => p.category === 'main'),
+    oldProjects: projects.filter(p => p.category === 'old')
+  })
 }

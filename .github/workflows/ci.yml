@@ -1,0 +1,39 @@
+# Checks that both deploy targets still build. Deployment itself is done by
+# Vercel (this repo) and by imadbenmadi/imadbenmadi.github.io (GitHub Pages).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # No database in CI: pages read data/snapshot.json instead.
+      PORTFOLIO_DATA_SOURCE: snapshot
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (Vercel target)
+        run: npm run build
+
+      - name: Build (GitHub Pages static export)
+        run: npm run build:static

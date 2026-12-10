@@ -1,0 +1,504 @@
+{
+  "homepage": {
+    "id": 1,
+    "name": "Imed Benmadi",
+    "title": "Application Developer · Backend & Data Engineering",
+    "bio": "<p>I'm an Application Developer at Diamond Diagnostics in Budapest. I work on a production ERP that manufacturing, purchasing, inventory and finance teams use every day, mostly on backend logic, MongoDB data work and integrations with outside services.</p><p>I'm also finishing an MSc in Data Science at ELTE (June 2027). My thesis is on predictive task offloading for vehicles across IoT, fog and cloud. Where I'm heading is backend and data engineering: system design, distributed systems and streaming pipelines.</p><p>I'm happy to pick up whatever a problem needs, whether that's a new language, a cloud service or a part of the stack I haven't touched yet.</p>",
+    "bio2": "<p><strong>Open to backend, data engineering and software engineering roles.</strong> Email is the quickest way to reach me.</p>",
+    "email": "benmadi.imed@gmail.com",
+    "github_url": "https://github.com/imadbenmadi",
+    "linkedin_url": "https://www.linkedin.com/in/imed-eddine-b-4b5a72236/",
+    "instagram_url": "https://www.instagram.com/imed.benmadi/",
+    "profile_image_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772640573011-imad.jpg",
+    "cv_url": "https://github.com/imadbenmadi/CV/releases/latest/download/Imed_Benmadi_CV.pdf"
+  },
+  "projects": [
+    {
+      "id": 1,
+      "category": "main",
+      "sort_order": 0,
+      "slug": "pcnme",
+      "title": "PCNME: Predictive Task Offloading for Vehicular IoT–Fog–Cloud Systems",
+      "year": "2026",
+      "tech_stack": [
+        "Python",
+        "NSGA-II",
+        "Deep Q-Learning"
+      ],
+      "live_url": "",
+      "github_url": "",
+      "thumbnail_url": "",
+      "images": [],
+      "description": "<p><strong>MSc thesis, in progress.</strong></p><ul><li>A framework that decides where each stage of a vehicle's detection pipeline runs: on the device, on a fog node or in the cloud.</li><li>An NSGA-II optimiser searches the energy/latency trade-off, and its solutions pre-train a DQN agent that makes placement decisions online.</li><li>GPS-based handoff prediction moves work before a vehicle leaves a fog node's coverage, instead of reacting after the connection drops.</li></ul>"
+    },
+    {
+      "id": 2,
+      "category": "main",
+      "sort_order": 1,
+      "slug": "FLEAD",
+      "title": "FLEAD: Federated Learning for IoT Anomaly Detection",
+      "year": "2025",
+      "tech_stack": [
+        "Kafka",
+        "Flink",
+        "Spark",
+        "PyTorch",
+        "TimescaleDB",
+        "Grafana"
+      ],
+      "live_url": "https://www.linkedin.com/posts/imed-eddine-b-4b5a72236_good-morning-yall-wanted-to-share-a-activity-7413790519727652864-i-ak",
+      "github_url": "https://github.com/suu00k1459/OST",
+      "thumbnail_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772765954530-project_architecture.png",
+      "images": [
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769230853-project_architecture.png",
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769226856-system.png",
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769198158-Device%20Viewer.PNG",
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769202485-Monitor.PNG"
+      ],
+      "description": "<p>An end-to-end streaming system for anomaly detection on IoT devices, where models train on each device and only weights are shared.</p><ul><li>Kafka ingests device telemetry.</li><li>Flink trains a model per device in real time.</li><li>Spark aggregates the device models with FedAvg into a global model.</li><li>TimescaleDB stores metrics, and Grafana dashboards monitor devices and model quality.</li></ul>"
+    },
+    {
+      "id": 3,
+      "category": "main",
+      "sort_order": 2,
+      "slug": "algblogs",
+      "title": "AlgBlogs: Blog Platform with Infrastructure as Code",
+      "year": "2026",
+      "tech_stack": [
+        "Next.js",
+        "Terraform",
+        "AWS",
+        "GitHub Actions"
+      ],
+      "live_url": "",
+      "github_url": "https://github.com/imadbenmadi/AlgBlogs",
+      "thumbnail_url": "",
+      "images": [],
+      "description": "<ul><li>Provisioned the AWS infrastructure (EC2, ECR, S3, CloudWatch) with Terraform.</li><li>Set up GitHub Actions CI/CD with keyless OIDC deployment, so no long-lived AWS keys are stored anywhere.</li><li>Shared multi-developer workflow for the team working on the platform.</li></ul>"
+    },
+    {
+      "id": 4,
+      "category": "main",
+      "sort_order": 3,
+      "slug": "healthpathglobal",
+      "title": "healthpathGlobal: Study-Abroad Agency ERP",
+      "year": "2024",
+      "tech_stack": [
+        "React",
+        "Node.js",
+        "MySQL"
+      ],
+      "live_url": "https://healthpathglobal.com",
+      "github_url": "",
+      "thumbnail_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1773387830966-Screenshot%202026-03-13%20084221.png",
+      "images": [
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1773387840009-Screenshot%202026-03-13%20084252.png"
+      ],
+      "description": "<p>Built at Disol: an internal ERP plus a trilingual client website for a study-abroad agency. Still in production.</p><ul><li>Manages courses, programmes and internships, and the applications that come in for them.</li><li>Receipt-based payment verification and invoicing, built for a market without reliable online payment.</li></ul>"
+    },
+    {
+      "id": 5,
+      "category": "main",
+      "sort_order": 4,
+      "slug": "skate-consult",
+      "title": "Skate: Consulting-Firm ERP",
+      "year": "2024",
+      "tech_stack": [
+        "Angular",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "live_url": "https://skate.dz/",
+      "github_url": "",
+      "thumbnail_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769803495-skate1.PNG",
+      "images": [
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769789500-skate2.PNG",
+        "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772769793843-skate3.PNG"
+      ],
+      "description": "<p>Built at Disol: an internal ERP plus a trilingual client website for a consulting and training firm. Still in production.</p><ul><li>Tracks clients, contracts and training sessions in one place.</li><li>Public site in three languages for the firm's clients.</li></ul>"
+    }
+  ],
+  "experiences": [
+    {
+      "id": 1,
+      "sort_order": 0,
+      "company": "Diamond Diagnostics",
+      "role": "Application Developer",
+      "start_date": "Apr 2026",
+      "end_date": null,
+      "location": "Budapest, Hungary",
+      "description": "<ul><li>Built an AI-assisted OCR feature in the employee dashboard that splits large scanned-PDF batches into documents, classifies each by content and uploads it to the right record, replacing manual sorting.</li><li>Built a shipping-carrier integration: tracking links, rate loading, incoterm rules and address validation.</li><li>Planned and ran production MongoDB migrations, e.g. converting free-text user names on manufacturing orders into proper document references, with an audit export.</li><li>Traced and fixed data-integrity bugs with aggregation pipelines and cleanup scripts, such as invoice emails attaching outdated PDFs and fee logic that differed between the online store and the ERP.</li><li>Deliver reports, data exports and features for business teams (Angular, Node.js/TypeScript, MongoDB).</li></ul>"
+    },
+    {
+      "id": 2,
+      "sort_order": 1,
+      "company": "Tech Mahindra",
+      "role": "Data Annotator, Google Gemini Projects",
+      "start_date": "Aug 2025",
+      "end_date": "Mar 2026",
+      "location": "Budapest, Hungary",
+      "description": "<ul><li>Evaluated AI assistant responses against quality guidelines to produce model training and evaluation data.</li></ul>"
+    },
+    {
+      "id": 3,
+      "sort_order": 2,
+      "company": "Disol, Digital Solutions Agency",
+      "role": "Co-Founder",
+      "start_date": "Jan 2023",
+      "end_date": "Sep 2024",
+      "location": "Ouargla, Algeria",
+      "description": "<ul><li>Co-founded a web agency while completing a BSc and led delivery of two platforms, each with an internal ERP and a trilingual client website; both are still in production.</li><li><strong><a href=\"https://healthpathglobal.com\" target=\"_blank\" rel=\"noopener noreferrer\">healthpathGlobal</a></strong> (React, Node.js, MySQL): study-abroad agency ERP for courses, programmes and internships.</li><li><strong><a href=\"https://skate.dz/\" target=\"_blank\" rel=\"noopener noreferrer\">Skate</a></strong> (Angular, Node.js, PostgreSQL): consulting-firm ERP for clients, contracts and training.</li><li>Designed a receipt-based payment verification and invoicing workflow for a market without reliable online payment.</li></ul>"
+    },
+    {
+      "id": 4,
+      "sort_order": 3,
+      "company": "ENAGEO (National Enterprise of Geophysics)",
+      "role": "Technical Intern, IT & Development",
+      "start_date": "Jun 2022",
+      "end_date": "Aug 2022",
+      "location": "Hassi Messaoud, Algeria",
+      "description": "<ul><li>Developed an internal system that processes operational reports and visualises truck movement and productivity.</li></ul>"
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Eötvös Loránd University (ELTE)",
+      "degree": "MSc",
+      "field": "Data Science",
+      "start_date": "Sep 2024",
+      "end_date": "Jun 2027 (expected)",
+      "description": "<p>Budapest, Hungary</p>"
+    },
+    {
+      "id": 2,
+      "institution": "Kasdi Merbah University",
+      "degree": "BSc",
+      "field": "Computer Science",
+      "start_date": "Sep 2021",
+      "end_date": "Jun 2024",
+      "description": "<p>Ouargla, Algeria</p>"
+    }
+  ],
+  "skills": [
+    {
+      "name": "TypeScript",
+      "category": "languages",
+      "icon_name": "SiTypescript",
+      "icon_url": null,
+      "id": 1,
+      "sort_order": 0
+    },
+    {
+      "name": "JavaScript",
+      "category": "languages",
+      "icon_name": "SiJavascript",
+      "icon_url": null,
+      "id": 2,
+      "sort_order": 1
+    },
+    {
+      "name": "Python",
+      "category": "languages",
+      "icon_name": "SiPython",
+      "icon_url": null,
+      "id": 3,
+      "sort_order": 2
+    },
+    {
+      "name": "Java",
+      "category": "languages",
+      "icon_name": null,
+      "icon_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772761711372-hd-java-logo-transparent-background-701751694771845zainlxmlfo.png",
+      "id": 4,
+      "sort_order": 3
+    },
+    {
+      "name": "C/C++",
+      "category": "languages",
+      "icon_name": "SiCplusplus",
+      "icon_url": null,
+      "id": 5,
+      "sort_order": 4
+    },
+    {
+      "name": "SQL",
+      "category": "languages",
+      "icon_name": "SiPostgresql",
+      "icon_url": null,
+      "id": 6,
+      "sort_order": 5
+    },
+    {
+      "name": "Node.js",
+      "category": "backend",
+      "icon_name": "SiNodedotjs",
+      "icon_url": null,
+      "id": 7,
+      "sort_order": 0
+    },
+    {
+      "name": "Express",
+      "category": "backend",
+      "icon_name": "SiExpress",
+      "icon_url": null,
+      "id": 8,
+      "sort_order": 1
+    },
+    {
+      "name": "FastAPI",
+      "category": "backend",
+      "icon_name": "SiFastapi",
+      "icon_url": null,
+      "id": 9,
+      "sort_order": 2
+    },
+    {
+      "name": "REST APIs",
+      "category": "backend",
+      "icon_name": null,
+      "icon_url": null,
+      "id": 10,
+      "sort_order": 3
+    },
+    {
+      "name": "MongoDB",
+      "category": "databases",
+      "icon_name": "SiMongodb",
+      "icon_url": null,
+      "id": 11,
+      "sort_order": 0
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "databases",
+      "icon_name": "SiPostgresql",
+      "icon_url": null,
+      "id": 12,
+      "sort_order": 1
+    },
+    {
+      "name": "MySQL",
+      "category": "databases",
+      "icon_name": "SiMysql",
+      "icon_url": null,
+      "id": 13,
+      "sort_order": 2
+    },
+    {
+      "name": "Kafka",
+      "category": "data",
+      "icon_name": "SiApachekafka",
+      "icon_url": null,
+      "id": 14,
+      "sort_order": 0
+    },
+    {
+      "name": "Flink",
+      "category": "data",
+      "icon_name": "SiApacheflink",
+      "icon_url": null,
+      "id": 15,
+      "sort_order": 1
+    },
+    {
+      "name": "Spark",
+      "category": "data",
+      "icon_name": "SiApachespark",
+      "icon_url": null,
+      "id": 16,
+      "sort_order": 2
+    },
+    {
+      "name": "PyTorch",
+      "category": "ml",
+      "icon_name": "SiPytorch",
+      "icon_url": null,
+      "id": 17,
+      "sort_order": 0
+    },
+    {
+      "name": "Angular",
+      "category": "frontend",
+      "icon_name": "SiAngular",
+      "icon_url": null,
+      "id": 18,
+      "sort_order": 0
+    },
+    {
+      "name": "React",
+      "category": "frontend",
+      "icon_name": "SiReact",
+      "icon_url": null,
+      "id": 19,
+      "sort_order": 1
+    },
+    {
+      "name": "Next.js",
+      "category": "frontend",
+      "icon_name": "SiNextdotjs",
+      "icon_url": null,
+      "id": 20,
+      "sort_order": 2
+    },
+    {
+      "name": "AWS",
+      "category": "cloud",
+      "icon_name": null,
+      "icon_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/1772763020022-icons8-aws-48.png",
+      "id": 21,
+      "sort_order": 0
+    },
+    {
+      "name": "Terraform",
+      "category": "devops",
+      "icon_name": "SiTerraform",
+      "icon_url": null,
+      "id": 22,
+      "sort_order": 0
+    },
+    {
+      "name": "Docker",
+      "category": "devops",
+      "icon_name": "SiDocker",
+      "icon_url": null,
+      "id": 23,
+      "sort_order": 1
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "devops",
+      "icon_name": "SiGithubactions",
+      "icon_url": null,
+      "id": 24,
+      "sort_order": 2
+    },
+    {
+      "name": "Git",
+      "category": "devops",
+      "icon_name": "SiGit",
+      "icon_url": null,
+      "id": 25,
+      "sort_order": 3
+    }
+  ],
+  "certificates": [
+    {
+      "id": 4,
+      "title": "IBM Data Science",
+      "issuer": "Coursera - IBM",
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772758059734-IBM-Data-science.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 0
+    },
+    {
+      "id": 5,
+      "title": "Google Data Analytics",
+      "issuer": "Coursera - Google ",
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772758623021-Google-data-analytics.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 1
+    },
+    {
+      "id": 16,
+      "title": "Google Business Intelligence",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772765691138-Coursera-HH5AOVJOW7IU.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 2
+    },
+    {
+      "id": 15,
+      "title": "The Data Science Bootcamp",
+      "issuer": "Udemy - 365 datascience",
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772765229511-The-Data-Science-Course-Complete-Data-Science-Bootcamp-2024.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 3
+    },
+    {
+      "id": 14,
+      "title": "Transcript of record",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772764017475-Transcript.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 4
+    },
+    {
+      "id": 8,
+      "title": "Startup Creation Certaficate : Disol",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763520926-Startup-Certaficate.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "title": "Bachelore Degree : Computer Science",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763437261-Bachelor-Certificate-Original.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 6
+    },
+    {
+      "id": 10,
+      "title": "Bachelore Degree Tracsulated : Computer Science ",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763583970-Bachelor-Certificate-Transulated.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 7
+    },
+    {
+      "id": 11,
+      "title": "5 Stars Student Certaficate",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763607977-5-star-student-certificate.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 8
+    },
+    {
+      "id": 7,
+      "title": "World Learning THE 21ST CENTURY SKILLS TRAINING",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763484583-World-Learning.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 9
+    },
+    {
+      "id": 9,
+      "title": "Good Conduct Certaficate",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763564355-certificate-of-good-conduct.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 10
+    },
+    {
+      "id": 12,
+      "title": "Recomendation Letter ",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763641368-Recomentdation-letter-1.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 11
+    },
+    {
+      "id": 13,
+      "title": "Recomendation Letter ",
+      "issuer": null,
+      "issue_date": null,
+      "file_url": "https://lkvcyipswxjt0gkn.public.blob.vercel-storage.com/portfolio/certificates/1772763665238-Recomentdation-letter-2.pdf",
+      "file_type": "application/pdf",
+      "sort_order": 12
+    }
+  ]
+}

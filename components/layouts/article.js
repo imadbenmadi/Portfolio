@@ -9,7 +9,7 @@ const variants = {
 }
 
 const Layout = ({ children, title }) => {
-  const t = `${title} - Benmadi imad`
+  const t = `${title} - Imed Benmadi`
   return (
     <motion.article
       initial="hidden"
